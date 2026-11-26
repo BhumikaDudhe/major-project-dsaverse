@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
+import { supabase } from './supabase'
 
 export type Language = 'EN' | 'HI'
 export type AvatarId = 'scholar' | 'spark' | 'wayfinder' | 'alchemist' | string
@@ -23,6 +24,7 @@ export interface AuthValue {
   signIn: (email: string, password: string) => Promise<{ error?: string } | void>
   signUp: (email: string, password: string, name?: string) => Promise<{ error?: string } | boolean | void>
   signOut: () => Promise<void>
+  signInWithGoogle: () => Promise<void>
   enterPreview: () => void
   exitPreview: () => void
   setLanguage: (lang: Language) => Promise<void>
@@ -71,6 +73,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('dsaverse_is_preview', String(isPreview))
   }, [isPreview])
 
+  // Listen for Supabase auth events (Google OAuth redirect, session restore)
+  useEffect(() => {
+    if (!supabase) return
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        if (
+          (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') &&
+          session?.user
+        ) {
+          const user = session.user
+          const { data: row } = await supabase!
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .maybeSingle()
+          const displayName =
+            row?.display_name && row.display_name !== 'Apprentice'
+              ? row.display_name
+              : user.user_metadata?.full_name ||
+                user.user_metadata?.name ||
+                user.email?.split('@')[0] ||
+                'Apprentice'
+          setProfile({
+            id: user.id,
+            display_name: displayName,
+            avatar: row?.avatar || 'scholar',
+            language: (row?.language as Language) || 'EN',
+            goal: 'DSA Mastery',
+            onboarding_complete: row?.onboarding_complete ?? false,
+            assessment_score: row?.assessment_score ?? 0,
+            house: 'Gryffindor'
+          })
+          setIsPreview(false)
+          setLoading(false)
+        } else if (event === 'SIGNED_OUT') {
+          setProfile(null)
+          setIsPreview(false)
+        }
+      }
+    )
+    return () => subscription.unsubscribe()
+  }, [])
+
   const signIn = async (email: string, _pass: string) => {
     setLoading(true)
     setIsPreview(false)
@@ -107,6 +152,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const signOut = async () => {
+    if (supabase) {
+      await supabase.auth.signOut().catch(() => {})
+    }
     setIsPreview(false)
     setProfile(null)
   }
@@ -130,6 +178,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setProfile(null)
   }
 
+  const signInWithGoogle = async () => {
+    if (!supabase) return
+    setLoading(true)
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin }
+    })
+    if (error) {
+      setLoading(false)
+      console.error('Google sign-in failed:', error.message)
+    }
+  }
+
   const setLanguage = async (lang: Language): Promise<void> => {
     setProfile((prev) => (prev ? { ...prev, language: lang } : null))
   }
@@ -150,6 +211,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signOut,
         enterPreview,
         exitPreview,
+        signInWithGoogle,
         setLanguage,
         updateProfile
       }}
