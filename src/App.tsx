@@ -90,7 +90,7 @@ export default function App({
       {view === 'learn' && <LearningPath language={language} onOpenVisualizer={() => setView('visualizer')} />}
       {view === 'visualizer' && <Visualizer language={language} onEarnXp={() => awardXp(15)} />}
       {view === 'arena' && <Arena language={language} onEarnXp={() => awardXp(30)} />}
-      {view === 'quests' && <Quests language={language} />}
+      {view === 'quests' && <Quests language={language} onEarnXp={(amount) => awardXp(amount)} />}
       {view === 'planner' && <StudyPlanner language={language} />}
       {view === 'mentor' && <Mentor language={language} />}
     </AppShell>

@@ -1,0 +1,308 @@
+{
+  "questions": [
+    {
+      "id": "google-001",
+      "company": "google",
+      "type": "coding",
+      "title": "Fruit Picker in Two Baskets",
+      "topic": "Arrays & strings",
+      "difficulty": "medium",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 20,
+      "statement": "You are visiting an orchard that has trees planted in an integer array where each tree produces a specific type of fruit. You have exactly two baskets, and each basket can only hold a single fruit type (no limit on count). Starting from any tree of your choice, you must pick exactly one fruit from every tree as you move continuously to the right. Determine the maximum total number of fruits you can collect before you are forced to stop.",
+      "examples": [
+        {
+          "input": "fruits = [1, 2, 1, 3, 2, 2]",
+          "output": "3",
+          "explanation": "Pick from tree indices 0, 1, 2 (types 1 and 2). Index 3 has type 3 which would exceed two baskets."
+        }
+      ],
+      "constraints": "1 <= fruits.length <= 10^5\n0 <= fruits[i] <= 10^5",
+      "hints": [
+        "This problem is equivalent to finding the length of the longest contiguous subarray containing at most two distinct elements.",
+        "Use the sliding window technique with two pointers [L, R] and a frequency map.",
+        "Expand R while unique elements <= 2. When a 3rd distinct fruit is encountered, shrink from L until unique elements return to 2."
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "google-002",
+      "company": "google",
+      "type": "coding",
+      "title": "Logger Rate Limiter",
+      "topic": "Arrays & strings",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "Design an event logging buffer that checks whether an incoming log message should be printed. A message is permitted to print if and only if it has not been printed within the past 10 seconds (i.e. timestamp difference < 10). Incoming timestamps arrive in non-decreasing chronological order. Implement shouldPrintMessage(timestamp, message).",
+      "examples": [
+        {
+          "input": "shouldPrint(1, 'foo'), shouldPrint(2, 'bar'), shouldPrint(3, 'foo'), shouldPrint(11, 'foo')",
+          "output": "true, true, false, true",
+          "explanation": "'foo' printed at t=1, rejected at t=3 (< 10 seconds), accepted at t=11 (11 - 1 >= 10)."
+        }
+      ],
+      "constraints": "0 <= timestamp <= 10^9\n1 <= message.length <= 30\nAt most 10^4 calls will be made.",
+      "hints": [
+        "Use a HashMap mapping each message string to its last successfully printed timestamp.",
+        "When a message arrives, check if (timestamp - last_printed) >= 10.",
+        "For memory optimization under millions of calls, consider a circular buffer or deque to purge entries older than 10 seconds."
+      ],
+      "sort_order": 2
+    },
+    {
+      "id": "google-003",
+      "company": "google",
+      "type": "coding",
+      "title": "Split Array Largest Sum",
+      "topic": "Searching",
+      "difficulty": "hard",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 30,
+      "statement": "Given an array of non-negative integers nums and an integer k, split the array into k non-empty contiguous subarrays such that the largest sum among these subarrays is minimized. Return this minimized largest sum.",
+      "examples": [
+        {
+          "input": "nums = [7, 2, 5, 10, 8], k = 2",
+          "output": "18",
+          "explanation": "Optimal split is [7, 2, 5] and [10, 8]. Subarray sums are 14 and 18; max sum is 18."
+        }
+      ],
+      "constraints": "1 <= nums.length <= 1000\n0 <= nums[i] <= 10^6\n1 <= k <= min(50, nums.length)",
+      "hints": [
+        "The answer lies in a monotonic range: minimum possible sum is max(nums), maximum is sum(nums).",
+        "Use Binary Search on the Answer Space within [max(nums), sum(nums)].",
+        "Write a greedy feasibility check: can we partition the array into <= k subarrays each with sum <= mid?"
+      ],
+      "sort_order": 3
+    },
+    {
+      "id": "google-004",
+      "company": "google",
+      "type": "coding",
+      "title": "Decode String Encoded with Repeats",
+      "topic": "Stacks & queues",
+      "difficulty": "medium",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 20,
+      "statement": "Given an encoded string formatted as k[encoded_string], where the encoded_string inside the square brackets is repeated exactly k positive integer times, return the decoded expanded string. The encoding rule allows nested bracket structures.",
+      "examples": [
+        {
+          "input": "s = '3[a]2[bc]'",
+          "output": "'aaabcbc'"
+        },
+        {
+          "input": "s = '3[a2[c]]'",
+          "output": "'accaccacc'"
+        }
+      ],
+      "constraints": "1 <= s.length <= 300\ns consists of lowercase English letters, digits, and square brackets.\nNumbers k are between 1 and 300.",
+      "hints": [
+        "Use two stacks: one for repeating multipliers and one for preceding string segments.",
+        "When encountering '[', push the current accumulator and multiplier onto the stacks.",
+        "When encountering ']', pop the multiplier, duplicate the current string segment, and append it to the popped previous segment."
+      ],
+      "sort_order": 4
+    },
+    {
+      "id": "google-005",
+      "company": "google",
+      "type": "coding",
+      "title": "Step-by-Step Directions Between Binary Tree Nodes",
+      "topic": "Trees & binary search trees",
+      "difficulty": "medium",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 20,
+      "statement": "You are given the root of a binary tree with n nodes containing unique integer values. Given a start value startValue and a destination value destValue, find the shortest path from startValue to destValue. Represent moves from a child to its parent as \"U\", from a parent to its left child as \"L\", and to its right child as \"R\".",
+      "examples": [
+        {
+          "input": "root = [5, 1, 2, 3, null, 6, 4], startValue = 3, destValue = 6",
+          "output": "'UURL'",
+          "explanation": "Path from 3 goes Up to 1, Up to 5, Right to 2, Left to 6."
+        }
+      ],
+      "constraints": "2 <= Number of nodes <= 10^5\nAll node values are unique.\nstartValue != destValue",
+      "hints": [
+        "Find the Lowest Common Ancestor (LCA) of start and destination nodes.",
+        "Or more directly: find the root-to-start path (e.g. 'LL') and root-to-dest path (e.g. 'RL').",
+        "Trim the shared common prefix from root; convert all remaining steps to start into 'U', then concatenate the remaining steps to dest."
+      ],
+      "sort_order": 5
+    },
+    {
+      "id": "google-006",
+      "company": "google",
+      "type": "coding",
+      "title": "Surrounded Network Gateway Capture",
+      "topic": "Graphs & traversals",
+      "difficulty": "medium",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 20,
+      "statement": "Given an m x n grid of router cells labeled \"O\" (open) and \"X\" (firewall), capture all open regions that are completely surrounded by firewall cells in all 4 cardinal directions. An open cell is captured by flipping it to \"X\" unless it is connected to the perimeter boundary of the grid.",
+      "examples": [
+        {
+          "input": "grid = [['X','X','X','X'],['X','O','O','X'],['X','X','O','X'],['X','O','X','X']]",
+          "output": "[['X','X','X','X'],['X','X','X','X'],['X','X','X','X'],['X','O','X','X']]",
+          "explanation": "The 'O' at [3,1] touches the bottom perimeter so it survives. All other 'O's are fully enclosed and flipped to 'X'."
+        }
+      ],
+      "constraints": "1 <= m, n <= 200\ngrid[i][j] is either \"X\" or \"O\"",
+      "hints": [
+        "Instead of searching interior cells, flip your perspective and search from the boundary.",
+        "Run BFS or DFS starting from every 'O' on the outermost perimeter, marking reachable cells as safe (e.g. '#').",
+        "Finally, flip all remaining unvisited 'O' cells to 'X', and restore '#' back to 'O'."
+      ],
+      "sort_order": 6
+    },
+    {
+      "id": "google-007",
+      "company": "google",
+      "type": "coding",
+      "title": "Maximum Subarray with At Most One Deletion",
+      "topic": "Dynamic programming",
+      "difficulty": "hard",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 30,
+      "statement": "Given an integer array arr, find the maximum possible sum of a non-empty contiguous subarray with the option to delete at most one element from the subarray. Note that the resulting subarray must contain at least one element.",
+      "examples": [
+        {
+          "input": "arr = [1, -2, 0, 3]",
+          "output": "4",
+          "explanation": "Delete -2 to obtain subarray [1, 0, 3] which has sum 4."
+        }
+      ],
+      "constraints": "1 <= arr.length <= 10^5\n-10^4 <= arr[i] <= 10^4",
+      "hints": [
+        "Use 1D Dynamic Programming with two state variables: max_without_del and max_with_del.",
+        "max_without_del is standard Kadane's algorithm: max(arr[i], max_without_del + arr[i]).",
+        "max_with_del at index i is max of either: deleting arr[i] (which leaves previous max_without_del) OR carrying forward a previous deletion (max_with_del + arr[i])."
+      ],
+      "sort_order": 7
+    },
+    {
+      "id": "google-008",
+      "company": "google",
+      "type": "mcq",
+      "title": "Map-Reduce Shuffling Complexity",
+      "topic": "Arrays & strings",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "In distributed data pipelines (like MapReduce or BigQuery), m mappers produce key-value pairs that must be partitioned across r reducers. If the key distribution is severely skewed such that 90% of all pairs share the exact same key, which of the following is the most significant performance bottleneck?",
+      "options": [
+        "Network bandwidth exhaustion between mappers",
+        "A single reducer suffers from a straggler bottleneck (hotspotting)",
+        "Mapper CPU usage will exceed limits while computing hash partitions",
+        "The disk read I/O on mapper nodes will dead-lock"
+      ],
+      "explanation": "When a single key dominates the distribution, the standard hash partition (hash(key) % r) routes almost all data to a single reducer node. This creates a classic straggler / hot-spotting problem where one worker performs 90% of the computation while other reducers sit idle.",
+      "sort_order": 8
+    },
+    {
+      "id": "google-009",
+      "company": "google",
+      "type": "mcq",
+      "title": "Consistent Hashing Ring Migration",
+      "topic": "Searching",
+      "difficulty": "easy",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "A distributed caching cluster with n cache nodes uses a Consistent Hashing ring with virtual nodes. When a new cache server is added to the ring of n nodes with K total keys uniformly distributed, approximately how many keys must be reassigned and moved across the network on average?",
+      "options": [
+        "K / (n + 1)",
+        "K / n",
+        "K * (n / (n + 1))",
+        "All K keys must be re-hashed across the cluster"
+      ],
+      "explanation": "In consistent hashing, adding an (n + 1)-th node only claims key ranges from its immediate successors on the ring. On average, only K / (n + 1) keys are relocated, compared to traditional hash mod (K % n) where nearly 100% of keys must move.",
+      "sort_order": 9
+    },
+    {
+      "id": "google-010",
+      "company": "google",
+      "type": "mcq",
+      "title": "Trie Memory Layout Trade-offs",
+      "topic": "Trees & binary search trees",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "When implementing a prefix tree (Trie) for a massive dictionary of 26 lowercase English letters with sparse branches, which child-pointer representation provides the most memory-efficient layout while maintaining acceptable lookup times?",
+      "options": [
+        "Fixed array of 26 pointers per node: Node* children[26]",
+        "Hash map per node: std::unordered_map<char, Node*>",
+        "Bitmask of 26 bits plus dynamic array of existing child pointers",
+        "A linked list storing all words sequentially"
+      ],
+      "explanation": "A 26-pointer array consumes 26 * 8 = 208 bytes per node regardless of how many children exist, wasting enormous memory on sparse tries. A bitmask (4 bytes) combined with a compacted array of only instantiated children avoids hash map overhead while remaining extremely compact.",
+      "sort_order": 10
+    },
+    {
+      "id": "google-011",
+      "company": "google",
+      "type": "mcq",
+      "title": "Bidirectional BFS Search Space Reduction",
+      "topic": "Graphs & traversals",
+      "difficulty": "easy",
+      "reported_year": 2023,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "In a graph with uniform branching factor b where the shortest path between start and target has length d, what is the asymptotic time complexity ratio of Bidirectional BFS compared to standard unidirectional BFS?",
+      "options": [
+        "O(b^(d/2)) vs O(b^d) — an exponential reduction in explored nodes",
+        "O(d * b) vs O(d^b) — a polynomial reduction",
+        "O(b^d / 2) vs O(b^d) — saves exactly half the steps",
+        "Both have the exact same time complexity with no asymptotical difference"
+      ],
+      "explanation": "Standard BFS explores the full ball of radius d, which contains O(b^d) nodes. Bidirectional BFS expands two smaller frontiers of radius d/2 from start and target until they meet, visiting only 2 * O(b^(d/2)) = O(b^(d/2)) nodes. For b=10 and d=6, this reduces nodes explored from 1,000,000 down to ~2,000.",
+      "sort_order": 11
+    },
+    {
+      "id": "google-012",
+      "company": "google",
+      "type": "mcq",
+      "title": "Dynamic Programming State Inversion",
+      "topic": "Dynamic programming",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview report",
+      "verified": false,
+      "xp": 10,
+      "statement": "Consider a 0/1 Knapsack variation with n items where the weight limit W is up to 10^9, but the sum of all item values V is at most 1,000 (with n <= 100). How should the DP state be formulated to avoid Memory/Time Limit Exceeded?",
+      "options": [
+        "dp[i][w] = maximum value using first i items and weight capacity w",
+        "dp[i][v] = minimum total weight needed to achieve exact value v",
+        "Greedy sort by value-to-weight ratio in O(n log n)",
+        "Meet-in-the-middle dividing n items into two halves of 50"
+      ],
+      "explanation": "When capacity W is astronomical (10^9), standard DP of O(n * W) yields TLE/MLE. Since maximum total value V <= 1000, invert the state: let dp[v] be the minimum weight required to achieve value v. The complexity becomes O(n * V) = 100 * 1000 = 10^5 operations, which runs in milliseconds.",
+      "sort_order": 12
+    }
+  ],
+  "demoAnswers": {
+    "google-008": 1,
+    "google-009": 0,
+    "google-010": 2,
+    "google-011": 0,
+    "google-012": 1
+  }
+}
