@@ -296,6 +296,531 @@
       ],
       "explanation": "When capacity W is astronomical (10^9), standard DP of O(n * W) yields TLE/MLE. Since maximum total value V <= 1000, invert the state: let dp[v] be the minimum weight required to achieve value v. The complexity becomes O(n * V) = 100 * 1000 = 10^5 operations, which runs in milliseconds.",
       "sort_order": 12
+    },
+    {
+      "id": "cognizant-001",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Print the Fibonacci series",
+      "topic": "Programming basics",
+      "difficulty": "easy",
+      "reported_year": 2021,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC interview experience, 20 Sep 2021",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-2021-4/"
+        },
+        {
+          "label": "GenC on-campus experience",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-on-campus-2/"
+        },
+        {
+          "label": "GenC category experience",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-genc-category/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given an integer n, generate and return the first n numbers of the Fibonacci sequence as an array of integers.\n\nThe sequence begins with 0 and 1, and each subsequent number is the sum of the previous two numbers (F(0) = 0, F(1) = 1, F(i) = F(i - 1) + F(i - 2)). Both an iterative loop and a recursive solution are acceptable.",
+      "examples": [
+        {
+          "input": "n = 5",
+          "output": "[0, 1, 1, 2, 3]",
+          "explanation": "The first 5 Fibonacci numbers are 0, 1, 0+1=1, 1+1=2, 1+2=3."
+        },
+        {
+          "input": "n = 2",
+          "output": "[0, 1]",
+          "explanation": "The first 2 numbers are 0 and 1."
+        }
+      ],
+      "constraints": "1 <= n <= 45",
+      "hints": [
+        "Handle small edge cases: for n = 1 return [0], for n = 2 return [0, 1].",
+        "Use an iterative loop with two variables a and b or append to an array where arr[i] = arr[i - 1] + arr[i - 2].",
+        "For very large n, avoid plain recursion without memoization to prevent exponential O(2^n) time."
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "cognizant-002",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Reverse a string",
+      "topic": "Arrays & strings",
+      "difficulty": "easy",
+      "reported_year": 2025,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC interview experience, 20 Sep 2021",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-2021-4/"
+        },
+        {
+          "label": "GenC hiring experience, Sep-Oct 2025",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-hiring-experience-for-genc-role/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given a string s, return the string reversed. Strive to use a two-pointer technique in place (or character swap logic) with O(1) auxiliary space.",
+      "examples": [
+        {
+          "input": "s = 'cognizant'",
+          "output": "'tnazingoc'",
+          "explanation": "Reversing characters of 'cognizant' gives 'tnazingoc'."
+        },
+        {
+          "input": "s = 'hello'",
+          "output": "'olleh'",
+          "explanation": "Swapping first and last letters yields 'olleh'."
+        }
+      ],
+      "constraints": "1 <= s.length <= 10^5\ns consists of printable ASCII characters.",
+      "hints": [
+        "Convert the string into a mutable character array if your language uses immutable strings.",
+        "Initialize two pointers: left = 0 and right = length - 1.",
+        "Swap characters at left and right, increment left, decrement right, and repeat while left < right."
+      ],
+      "sort_order": 2
+    },
+    {
+      "id": "cognizant-003",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Remove duplicates",
+      "topic": "Arrays & strings",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC experience (remove duplicates, DDL/DML, ACID)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-5/"
+        },
+        {
+          "label": "GenC Next experience, selected 2024-25",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-interview-experience-selected-2024-25/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given a list of items (strings or numbers), filter out all duplicate occurrences and return only the unique elements while strictly preserving their first-appearance order.",
+      "examples": [
+        {
+          "input": "items = ['apple', 'banana', 'apple', 'orange', 'banana']",
+          "output": "['apple', 'banana', 'orange']",
+          "explanation": "'apple' and 'banana' appear again later and are ignored; first-appearance order is retained."
+        },
+        {
+          "input": "items = [4, 5, 4, 1, 2, 5]",
+          "output": "[4, 5, 1, 2]",
+          "explanation": "4 and 5 are skipped on subsequent encounters."
+        }
+      ],
+      "constraints": "1 <= items.length <= 10^5",
+      "hints": [
+        "Maintain a hash set to track items that have already been seen in O(1) lookup time.",
+        "Iterate through the array from left to right; if an item is not in the set, append it to your result list and add it to the set.",
+        "This ensures O(n) linear runtime while preserving the exact original order of first encounter."
+      ],
+      "sort_order": 3
+    },
+    {
+      "id": "cognizant-004",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Count occurrences of each string",
+      "topic": "Hashing",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC Next experience, selected 2024-25",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-interview-experience-selected-2024-25/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given a list of strings, count the frequency of each unique string and return the counts formatted as key-value pairs (or an object mapping each string to its appearance count).",
+      "examples": [
+        {
+          "input": "words = ['cat', 'dog', 'cat', 'bird', 'cat', 'dog']",
+          "output": "{\"cat\": 3, \"dog\": 2, \"bird\": 1}",
+          "explanation": "'cat' appears 3 times, 'dog' 2 times, and 'bird' once."
+        },
+        {
+          "input": "words = ['a', 'b', 'c']",
+          "output": "{\"a\": 1, \"b\": 1, \"c\": 1}",
+          "explanation": "All elements are unique and each appears with frequency 1."
+        }
+      ],
+      "constraints": "1 <= words.length <= 10^5\n1 <= words[i].length <= 50",
+      "hints": [
+        "Use a hash table / hash map (or dictionary in Python) mapping each distinct string to an integer count.",
+        "Loop through every string in the list: if the string exists in the map, increment its count by 1; otherwise, insert it with count 1.",
+        "Return or print the resulting frequency map."
+      ],
+      "sort_order": 4
+    },
+    {
+      "id": "cognizant-005",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Count even integers",
+      "topic": "Arrays & strings",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC Next experience (count even integers)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-genc-next/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given an array of integers arr, calculate and return the total count of numbers that are even (i.e. evenly divisible by 2).",
+      "examples": [
+        {
+          "input": "arr = [1, 2, 3, 4, 5, 6]",
+          "output": "3",
+          "explanation": "The even numbers in the array are 2, 4, and 6, giving a total count of 3."
+        },
+        {
+          "input": "arr = [7, 9, 11]",
+          "output": "0",
+          "explanation": "There are no even numbers in this array."
+        }
+      ],
+      "constraints": "1 <= arr.length <= 10^5\n-10^9 <= arr[i] <= 10^9",
+      "hints": [
+        "Initialize an accumulator counter to 0.",
+        "Iterate through each number in the array and test if num % 2 == 0.",
+        "Alternatively, use bitwise AND (num & 1 == 0), which evaluates to true for all even numbers."
+      ],
+      "sort_order": 5
+    },
+    {
+      "id": "cognizant-006",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Odd numbers in reverse with sum",
+      "topic": "Programming basics",
+      "difficulty": "easy",
+      "reported_year": 2022,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "Cognizant experience, Aug 2022 drive",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-2022/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Given an inclusive integer range [a, b] where a <= b, find all odd numbers in the range, order them in descending order (from b down to a), and calculate their sum.\n\nReturn a result containing both the descending array of odd numbers and their total sum.",
+      "examples": [
+        {
+          "input": "a = 1, b = 9",
+          "output": "{\"odds\": [9, 7, 5, 3, 1], \"sum\": 25}",
+          "explanation": "The odd numbers from 9 down to 1 are [9, 7, 5, 3, 1], and their sum is 9 + 7 + 5 + 3 + 1 = 25."
+        },
+        {
+          "input": "a = 4, b = 8",
+          "output": "{\"odds\": [7, 5], \"sum\": 12}",
+          "explanation": "The odd numbers in [4, 8] in descending order are [7, 5], and their sum is 12."
+        }
+      ],
+      "constraints": "1 <= a <= b <= 10^5",
+      "hints": [
+        "Start checking from the upper bound b and loop down to a with step -1.",
+        "For each number i, check if i % 2 != 0. If odd, append it to your list and add i to your running sum.",
+        "Return the collected descending list and the accumulated sum."
+      ],
+      "sort_order": 6
+    },
+    {
+      "id": "cognizant-007",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Split an array into chunks of size m",
+      "topic": "Arrays & strings",
+      "difficulty": "medium",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC category experience",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-genc-category/"
+        }
+      ],
+      "verified": false,
+      "xp": 20,
+      "statement": "Given an array arr of size n and an integer m representing chunk size, split arr into consecutive sub-arrays of size m. Note that if n is not evenly divisible by m, the final chunk will contain the remaining elements and may be shorter than m.",
+      "examples": [
+        {
+          "input": "arr = [1, 2, 3, 4, 5, 6, 7], m = 3",
+          "output": "[[1, 2, 3], [4, 5, 6], [7]]",
+          "explanation": "The first two chunks have size 3, and the remaining 1 element forms the last chunk [7]."
+        },
+        {
+          "input": "arr = [10, 20, 30, 40], m = 2",
+          "output": "[[10, 20], [30, 40]]",
+          "explanation": "The array divides evenly into two chunks of size 2."
+        }
+      ],
+      "constraints": "1 <= arr.length <= 10^5\n1 <= m <= 10^5",
+      "hints": [
+        "Iterate through the array with an index jumping by m: for i = 0, i < n, i += m.",
+        "Slice the sub-array from index i up to min(i + m, n).",
+        "Append each slice into your list of chunks and return the result."
+      ],
+      "sort_order": 7
+    },
+    {
+      "id": "cognizant-008",
+      "company": "cognizant",
+      "type": "coding",
+      "title": "Extract years from text",
+      "topic": "Arrays & strings",
+      "difficulty": "medium",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC Next on-campus experience",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-interview-experience-on-campus-2/"
+        }
+      ],
+      "verified": false,
+      "xp": 20,
+      "statement": "Given a sentence or paragraph of text, extract and return every standalone 4-digit calendar year in the range 1900 to 2099 in the order they appear in the text.\n\nA year must be a standalone numeric token bounded by word boundaries or whitespace/punctuation, not part of a longer sequence of digits (e.g. 123456 or ID-19992).",
+      "examples": [
+        {
+          "input": "text = 'Founded in 1994, the company went public in 2004 and announced its vision for 2030.'",
+          "output": "[\"1994\", \"2004\", \"2030\"]",
+          "explanation": "All three tokens are standalone 4-digit years between 1900 and 2099."
+        },
+        {
+          "input": "text = 'Code 123456 and item 1899 are not valid target years.'",
+          "output": "[]",
+          "explanation": "123456 is not 4 digits, and 1899 is prior to the year 1900 boundary."
+        }
+      ],
+      "constraints": "1 <= text.length <= 10^4",
+      "hints": [
+        "You can use regular expressions with word boundary assertions: \\b(19\\d{2}|20\\d{2})\\b.",
+        "Alternatively, split the text by whitespace/punctuation, clean non-digit characters, and verify if the token has length 4 and its numeric value falls between 1900 and 2099.",
+        "Collect and return all matches in chronological order of their position in the text."
+      ],
+      "sort_order": 8
+    },
+    {
+      "id": "cognizant-009",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "List vs tuple",
+      "topic": "Python basics",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC Next experience, selected 2024-25",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-interview-experience-selected-2024-25/"
+        },
+        {
+          "label": "GenC experience (remove duplicates, DDL/DML, ACID)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-5/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which statement correctly compares a Python list and a tuple?",
+      "options": [
+        "Lists cannot be changed after creation, but tuples can",
+        "Lists can be changed after creation, but tuples cannot",
+        "Both are immutable",
+        "Tuples cannot hold values of different types"
+      ],
+      "explanation": "In Python, lists are mutable objects, meaning items can be appended, modified, or removed after creation. In contrast, tuples are immutable sequences whose elements cannot be altered or resized once constructed.",
+      "sort_order": 9
+    },
+    {
+      "id": "cognizant-010",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "DELETE vs TRUNCATE",
+      "topic": "DBMS",
+      "difficulty": "medium",
+      "reported_year": 2024,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC 2024 experience",
+          "url": "https://www.geeksforgeeks.org/cognizant-genc-2024-interview-experience/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which statement about DELETE and TRUNCATE in SQL is correct?",
+      "options": [
+        "TRUNCATE accepts a WHERE clause to remove chosen rows",
+        "DELETE removes the table definition along with its rows",
+        "DELETE can remove selected rows using WHERE, while TRUNCATE removes all rows",
+        "Both always remove the table structure"
+      ],
+      "explanation": "DELETE is a DML command that removes individual rows satisfying an optional WHERE clause, logging each row deletion. TRUNCATE is a DDL command that deallocates entire data pages, wiping all rows without accepting a WHERE filter while keeping the table schema intact.",
+      "sort_order": 10
+    },
+    {
+      "id": "cognizant-011",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "DDL commands",
+      "topic": "DBMS",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC experience (remove duplicates, DDL/DML, ACID)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-5/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which of these is a DDL (data definition language) command?",
+      "options": [
+        "CREATE",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "explanation": "DDL (Data Definition Language) commands define and alter database schema structures; examples include CREATE, ALTER, DROP, and TRUNCATE. In contrast, INSERT, UPDATE, and DELETE are DML (Data Manipulation Language) commands used to modify row data within tables.",
+      "sort_order": 11
+    },
+    {
+      "id": "cognizant-012",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "ACID",
+      "topic": "DBMS",
+      "difficulty": "easy",
+      "reported_year": null,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC experience (remove duplicates, DDL/DML, ACID)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-5/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "In ACID, which property guarantees that a transaction either completes fully or has no effect at all?",
+      "options": [
+        "Isolation",
+        "Durability",
+        "Consistency",
+        "Atomicity"
+      ],
+      "explanation": "Atomicity refers to the \"all-or-nothing\" principle: if any single operation within a database transaction fails, the entire transaction is rolled back and discarded, leaving the database unchanged as if the transaction had never begun.",
+      "sort_order": 12
+    },
+    {
+      "id": "cognizant-013",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "INNER JOIN",
+      "topic": "DBMS",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC 2024 experience",
+          "url": "https://www.geeksforgeeks.org/cognizant-genc-2024-interview-experience/"
+        },
+        {
+          "label": "GenC experience (remove duplicates, DDL/DML, ACID)",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-5/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which join returns only the rows that have matching values in both tables?",
+      "options": [
+        "LEFT JOIN",
+        "INNER JOIN",
+        "FULL OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "explanation": "An INNER JOIN combines records from two tables by comparing specified join columns and retains only those rows where a corresponding match exists in both participating tables. Unmatched rows from either table are excluded from the result.",
+      "sort_order": 13
+    },
+    {
+      "id": "cognizant-014",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "Inheritance",
+      "topic": "OOP",
+      "difficulty": "easy",
+      "reported_year": 2024,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC 2024 experience",
+          "url": "https://www.geeksforgeeks.org/cognizant-genc-2024-interview-experience/"
+        },
+        {
+          "label": "Cognizant experience, Aug 2022 drive",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-2022/"
+        },
+        {
+          "label": "GenC interview experience, 20 Sep 2021",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-interview-experience-2021-4/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which statement correctly describes inheritance?",
+      "options": [
+        "A class reuses and extends the fields and methods of another class",
+        "Fields are hidden behind private access",
+        "One method name behaves differently for different argument types",
+        "Unrelated functions are grouped into one file"
+      ],
+      "explanation": "Inheritance allows a new derived class (child) to inherit attributes and behaviors from an existing base class (parent), promoting code reusability and establishing hierarchical \"is-a\" relationships. Encapsulation handles data hiding, and polymorphism enables methods to behave differently for varied arguments.",
+      "sort_order": 14
+    },
+    {
+      "id": "cognizant-015",
+      "company": "cognizant",
+      "type": "mcq",
+      "title": "LIFO and FIFO",
+      "topic": "Stacks and queues",
+      "difficulty": "easy",
+      "reported_year": 2025,
+      "source": "Candidate interview experiences on GeeksforGeeks",
+      "source_urls": [
+        {
+          "label": "GenC hiring experience, Sep-Oct 2025",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-hiring-experience-for-genc-role/"
+        }
+      ],
+      "verified": false,
+      "xp": 10,
+      "statement": "Which pair is correct?",
+      "options": [
+        "Stack is FIFO and queue is LIFO",
+        "Stack is LIFO and queue is FIFO",
+        "Both are LIFO",
+        "Both are FIFO"
+      ],
+      "explanation": "A Stack operates on the Last-In, First-Out (LIFO) principle, where the most recently pushed element is the first to be popped. A Queue follows the First-In, First-Out (FIFO) principle, where items exit in the exact order they entered.",
+      "sort_order": 15
     }
   ],
   "demoAnswers": {
@@ -303,6 +828,13 @@
     "google-009": 0,
     "google-010": 2,
     "google-011": 0,
-    "google-012": 1
+    "google-012": 1,
+    "cognizant-009": 1,
+    "cognizant-010": 2,
+    "cognizant-011": 0,
+    "cognizant-012": 3,
+    "cognizant-013": 1,
+    "cognizant-014": 0,
+    "cognizant-015": 1
   }
 }

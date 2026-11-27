@@ -10,6 +10,7 @@ export interface CompanyQuestion {
   difficulty: 'easy' | 'medium' | 'hard'
   reported_year: number | null
   source: string | null
+  source_urls?: { label: string; url: string }[]
   verified: boolean
   xp: number
   statement: string

@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronRight,
   CirclePlay,
+  ExternalLink,
   Flame,
   Lightbulb,
   RotateCcw,
@@ -594,8 +595,17 @@ export function CompanyQuestions({ company, language, onBack, onEarnXp }: Props)
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--muted)', marginTop: '2px', display: 'flex', gap: '6px', alignItems: 'center' }}>
                       <span>{question.topic}</span>
-                      <i>•</i>
-                      <span>{question.reported_year ? `Reported ${question.reported_year}` : 'Source: GeeksforGeeks'}</span>
+                      {question.reported_year ? (
+                        <>
+                          <i>•</i>
+                          <span>Reported {question.reported_year}</span>
+                        </>
+                      ) : !(question.source_urls && question.source_urls.length > 0) ? (
+                        <>
+                          <i>•</i>
+                          <span>Source: GeeksforGeeks</span>
+                        </>
+                      ) : null}
                       <i>•</i>
                       <span style={{ color: 'var(--amber)', fontFamily: 'DM Mono, monospace' }}>+{question.xp} XP</span>
                     </div>
@@ -633,6 +643,35 @@ export function CompanyQuestions({ company, language, onBack, onEarnXp }: Props)
                     >
                       {question.difficulty}
                     </span>
+
+                    {/* Source Link Chip */}
+                    {question.source_urls && question.source_urls.length > 0 && (
+                      <a
+                        href={question.source_urls[0].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          padding: '2px 7px',
+                          borderRadius: '4px',
+                          fontSize: '9px',
+                          fontFamily: 'DM Mono, monospace',
+                          background: 'rgba(56, 189, 248, 0.08)',
+                          border: '1px solid rgba(56, 189, 248, 0.3)',
+                          color: 'var(--cyan)',
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px'
+                        }}
+                        title={question.source_urls[0].label}
+                      >
+                        {question.source_urls.length > 1
+                          ? `Reported in ${question.source_urls.length} experiences`
+                          : 'Source'}
+                        <ExternalLink size={9} />
+                      </a>
+                    )}
 
                     {/* Unverified Tag */}
                     {!question.verified && (
@@ -683,14 +722,53 @@ export function CompanyQuestions({ company, language, onBack, onEarnXp }: Props)
                         <span style={{ fontSize: '9px', fontFamily: 'DM Mono, monospace', color: 'var(--cyan)', letterSpacing: '0.8px' }}>
                           PROBLEM STATEMENT
                         </span>
-                        <span style={{ fontSize: '10px', fontFamily: 'DM Mono, monospace', color: 'var(--dim)' }}>
-                          {question.reported_year ? `Reported ${question.reported_year}` : 'Source: GeeksforGeeks'}
-                        </span>
+                        {question.reported_year ? (
+                          <span style={{ fontSize: '10px', fontFamily: 'DM Mono, monospace', color: 'var(--dim)' }}>
+                            Reported {question.reported_year}
+                          </span>
+                        ) : !(question.source_urls && question.source_urls.length > 0) ? (
+                          <span style={{ fontSize: '10px', fontFamily: 'DM Mono, monospace', color: 'var(--dim)' }}>
+                            Source: GeeksforGeeks
+                          </span>
+                        ) : null}
                       </div>
                       <p style={{ margin: 0, fontSize: '12px', lineHeight: '1.65', color: 'var(--text-main)', whiteSpace: 'pre-line' }}>
                         {question.statement}
                       </p>
                     </div>
+
+                    {/* Sources in Detail View */}
+                    {question.source_urls && question.source_urls.length > 0 && (
+                      <div style={{ padding: '8px 12px', borderRadius: '5px', background: 'var(--surface)', border: '1px solid var(--line)' }}>
+                        <span style={{ fontSize: '9px', fontFamily: 'DM Mono, monospace', color: 'var(--cyan)', letterSpacing: '0.8px', display: 'block', marginBottom: '6px' }}>
+                          {question.source_urls.length > 1
+                            ? `REPORTED IN ${question.source_urls.length} EXPERIENCES`
+                            : 'INTERVIEW SOURCE'}
+                        </span>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                          {question.source_urls.map((src, sIdx) => (
+                            <a
+                              key={sIdx}
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                fontSize: '11px',
+                                color: 'var(--cyan)',
+                                textDecoration: 'none',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '6px',
+                                width: 'fit-content'
+                              }}
+                            >
+                              <ExternalLink size={11} />
+                              <span>{src.label}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {/* CODING SPECIFIC: Examples, Constraints, Hints, Mark Practiced */}
                     {question.type === 'coding' && (
