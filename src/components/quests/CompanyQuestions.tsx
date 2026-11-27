@@ -594,12 +594,8 @@ export function CompanyQuestions({ company, language, onBack, onEarnXp }: Props)
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--muted)', marginTop: '2px', display: 'flex', gap: '6px', alignItems: 'center' }}>
                       <span>{question.topic}</span>
-                      {question.reported_year && (
-                        <>
-                          <i>•</i>
-                          <span>Reported {question.reported_year}</span>
-                        </>
-                      )}
+                      <i>•</i>
+                      <span>{question.reported_year ? `Reported ${question.reported_year}` : 'Source: GeeksforGeeks'}</span>
                       <i>•</i>
                       <span style={{ color: 'var(--amber)', fontFamily: 'DM Mono, monospace' }}>+{question.xp} XP</span>
                     </div>
@@ -683,9 +679,14 @@ export function CompanyQuestions({ company, language, onBack, onEarnXp }: Props)
                   >
                     {/* Problem Statement */}
                     <div>
-                      <span style={{ fontSize: '9px', fontFamily: 'DM Mono, monospace', color: 'var(--cyan)', letterSpacing: '0.8px', display: 'block', marginBottom: '4px' }}>
-                        PROBLEM STATEMENT
-                      </span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                        <span style={{ fontSize: '9px', fontFamily: 'DM Mono, monospace', color: 'var(--cyan)', letterSpacing: '0.8px' }}>
+                          PROBLEM STATEMENT
+                        </span>
+                        <span style={{ fontSize: '10px', fontFamily: 'DM Mono, monospace', color: 'var(--dim)' }}>
+                          {question.reported_year ? `Reported ${question.reported_year}` : 'Source: GeeksforGeeks'}
+                        </span>
+                      </div>
                       <p style={{ margin: 0, fontSize: '12px', lineHeight: '1.65', color: 'var(--text-main)', whiteSpace: 'pre-line' }}>
                         {question.statement}
                       </p>
